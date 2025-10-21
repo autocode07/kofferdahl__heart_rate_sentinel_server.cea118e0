@@ -23,10 +23,8 @@ def new_patient():
 
 
 def create_patient(patient_id, attending_email, user_age):
-    p = Patient(patient_id=patient_id, attending_email=attending_email,
-                user_age=user_age)
-    p.save()
-    return p
+    """TODO: Implement this function"""
+    pass
 
 
 class Patient(MongoModel):
