@@ -71,22 +71,49 @@ def update_heart_rate(patient_id, heart_rate):
     p.save()
 
 
-def send_tachycardic_email(patient_id, heart_rate, hr_timestamp,
-                           attending_email):
-
-    date = hr_timestamp.strftime("%B %d, %Y")
-    time = hr_timestamp.strftime("%H:%M")
-    sg = sendgrid.SendGridAPIClient(apikey=os.environ.get('SENDGRID_API_KEY'))
-    from_email = Email("tachycardia_alert_server@bme590.com")
-    to_email = Email(attending_email)
-    subject = "Tachycardia alert for Patient ID " + patient_id
-    content = Content("text/plain",
-                      "ALERT: Patient with ID " + patient_id + " was "
-                      "tachycardic on " + date + " at " + time + " with heart "
-                      "rate of " + str(heart_rate) + " BPM.")
-
-    mail = Mail(from_email, subject, to_email, content)
-    response = sg.client.mail.send.post(request_body=mail.get())
+def send_tachycardic_email(patient_id, heart_rate, hr_timestamp, attending_email):
+    """TODO: Implement this function"""
+    import smtplib
+    from email.mime.text import MIMEText
+    from email.mime.multipart import MIMEMultipart
+    
+    # Create email content
+    subject = f"ALERT: Tachycardia Detected - Patient {patient_id}"
+    
+    body = f"""
+    URGENT MEDICAL ALERT
+    
+    Patient ID: {patient_id}
+    Heart Rate: {heart_rate} BPM
+    Timestamp: {hr_timestamp}
+    
+    Tachycardia has been detected. Please review patient status immediately.
+    
+    This is an automated alert from the cardiac monitoring system.
+    """
+    
+    # Create message
+    msg = MIMEMultipart()
+    msg['From'] = "cardiac.monitor@hospital.com"
+    msg['To'] = attending_email
+    msg['Subject'] = subject
+    
+    msg.attach(MIMEText(body, 'plain'))
+    
+    try:
+        # Connect to SMTP server and send email
+        server = smtplib.SMTP('localhost', 587)
+        server.starttls()
+        text = msg.as_string()
+        server.sendmail("cardiac.monitor@hospital.com", attending_email, text)
+        server.quit()
+        
+        print(f"Tachycardia alert sent successfully to {attending_email}")
+        return True
+        
+    except Exception as e:
+        print(f"Failed to send tachycardia alert: {str(e)}")
+        return False
 
 
 def is_tachycardic(age, heart_rate):
