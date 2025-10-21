@@ -96,62 +96,6 @@ def is_tachycardic(age, heart_rate):
             return True
         else:
             return False
-    elif age <= 6/365:
-        if heart_rate > 166:
-            return True
-        else:
-            return False
-    elif age <= 3/52:
-        if heart_rate > 182:
-            return True
-        else:
-            return False
-    elif age <= 2/12:
-        if heart_rate > 179:
-            return True
-        else:
-            return False
-    elif age <= 5/12:
-        if heart_rate > 186:
-            return True
-        else:
-            return False
-    elif age <= 364/365:
-        if heart_rate > 169:
-            return True
-        else:
-            return False
-
-    elif age <= 2:
-        if heart_rate > 151:
-            return True
-        else:
-            return False
-    elif age <= 4:
-        if heart_rate > 137:
-            return True
-        else:
-            return False
-    elif age <= 7:
-        if heart_rate > 133:
-            return True
-        else:
-            return False
-    elif age <= 11:
-        if heart_rate > 130:
-            return True
-        else:
-            return False
-    elif age <= 15:
-        if heart_rate > 119:
-            return True
-        else:
-            return False
-    elif age > 15:
-        if heart_rate > 100:
-            return True
-        else:
-            return False
 
 
 @app.route("/api/status/<patient_id>", methods=["GET"])
