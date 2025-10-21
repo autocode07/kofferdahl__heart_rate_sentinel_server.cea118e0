@@ -156,8 +156,8 @@ def is_tachycardic(age, heart_rate):
 
 @app.route("/api/status/<patient_id>", methods=["GET"])
 def status(patient_id):
-    output_status = get_status(patient_id)
-    return jsonify(output_status)
+    """TODO: Implement this function"""
+    return get_status(patient_id)
 
 
 def get_status(patient_id):
