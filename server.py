@@ -56,11 +56,8 @@ def update_heart_rate(patient_id, heart_rate):
     hr_timestamp = datetime.datetime.now()
 
     p.heart_rate_time.append(hr_timestamp)
-
-    age = p.user_age
     tachycardic = is_tachycardic(age, heart_rate)
     if(tachycardic):
-        attending_email = str(p.attending_email)
         try:
             send_tachycardic_email(patient_id, heart_rate, hr_timestamp,
                                    attending_email)
