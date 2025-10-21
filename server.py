@@ -182,6 +182,7 @@ def get_heart_rate_data(patient_id):
 
 
 def get_heart_rate(patient_id):
+    """TODO: Implement this function"""
     p = get_patient(patient_id)
     return p.heart_rate
 
