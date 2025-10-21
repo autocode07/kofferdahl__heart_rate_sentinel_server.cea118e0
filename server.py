@@ -14,11 +14,14 @@ app = Flask(__name__)
 
 @app.route("/api/new_patient", methods=["POST"])
 def new_patient():
+    """TODO: Implement this function"""
     req_data = request.get_json()
     patient_id = req_data["patient_id"]
     attending_email = req_data["attending_email"]
     user_age = req_data["user_age"]
+    
     create_patient(patient_id, attending_email, user_age)
+    
     return "200"
 
 
